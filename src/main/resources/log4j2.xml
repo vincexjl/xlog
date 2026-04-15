@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Log4j2 配置文件 -->
+<!-- monitorInterval: 每隔30秒检测配置文件是否变化并自动重新加载 -->
+<Configuration status="WARN" monitorInterval="30">
+
+    <!-- 属性定义 -->
+    <Properties>
+        <!-- 日志文件存储路径 -->
+        <Property name="LOG_HOME">logs</Property>
+        <!-- 项目名称 -->
+        <Property name="PROJECT_NAME">xlog</Property>
+        <!-- 日志输出格式 -->
+        <!-- %d{yyyy-MM-dd HH:mm:ss.SSS} : 日期时间 -->
+        <!-- %-5level : 日志级别，左对齐5个字符 -->
+        <!-- %logger{36} : Logger名称，最多36个字符 -->
+        <!-- %line : 行号 -->
+        <!-- %m : 日志消息 -->
+        <!-- %n : 换行 -->
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</Property>
+        <!-- 控制台日志颜色格式 -->
+        <Property name="CONSOLE_LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight{[%thread]}{FATAL=red, ERROR=red, WARN=yellow, INFO=green, DEBUG=cyan} %highlight{%-5level} %cyan{%logger{36}} - %msg%n</Property>
+    </Properties>
+
+    <!-- Appenders: 定义日志输出目的地 -->
+    <Appenders>
+        
+        <!-- 控制台输出 -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${CONSOLE_LOG_PATTERN}"/>
+        </Console>
+
+        <!-- 所有日志文件 (info及以上级别) -->
+        <!-- filePattern: 日志文件滚动后的命名格式 -->
+        <RollingFile name="AllLog" 
+                     fileName="${LOG_HOME}/${PROJECT_NAME}.log"
+                     filePattern="${LOG_HOME}/$${date:yyyy-MM}/${PROJECT_NAME}-all-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <!-- 时间策略: 每天滚动一次 -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <!-- 大小策略: 每个文件最大50MB -->
+                <SizeBasedTriggeringPolicy size="50MB"/>
+            </Policies>
+            <!-- DefaultRolloverStrategy: 同一目录下最多保留20个文件 -->
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+
+        <!-- 错误日志文件 -->
+        <RollingFile name="ErrorLog"
+                     fileName="${LOG_HOME}/${PROJECT_NAME}-error.log"
+                     filePattern="${LOG_HOME}/$${date:yyyy-MM}/${PROJECT_NAME}-error-%d{yyyy-MM-dd}-%i.log.gz">
+            <!-- 只记录ERROR及以上级别 -->
+            <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="50MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+
+        <!-- 业务日志文件 -->
+        <RollingFile name="BusinessLog"
+                     fileName="${LOG_HOME}/${PROJECT_NAME}-business.log"
+                     filePattern="${LOG_HOME}/$${date:yyyy-MM}/${PROJECT_NAME}-business-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="50MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+
+        <!-- SQL日志文件 -->
+        <RollingFile name="SqlLog"
+                     fileName="${LOG_HOME}/${PROJECT_NAME}-sql.log"
+                     filePattern="${LOG_HOME}/$${date:yyyy-MM}/${PROJECT_NAME}-sql-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="50MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+
+    </Appenders>
+
+    <!-- Loggers: 定义日志记录器 -->
+    <Loggers>
+
+        <!-- MyBatis SQL日志 -->
+        <!-- additivity="false" 表示不向上传递到root logger -->
+        <Logger name="com.blog.xlog.mapper" level="DEBUG" additivity="false">
+            <AppenderRef ref="SqlLog"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <!-- 业务层日志 -->
+        <Logger name="com.blog.xlog.service" level="INFO" additivity="false">
+            <AppenderRef ref="BusinessLog"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <!-- 控制器日志 -->
+        <Logger name="com.blog.xlog.controller" level="INFO" additivity="false">
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <!-- Spring框架日志 -->
+        <Logger name="org.springframework" level="WARN"/>
+
+        <!-- MyBatis框架日志 -->
+        <Logger name="org.mybatis" level="WARN"/>
+
+        <!-- Hibernate/数据库连接池日志 -->
+        <Logger name="com.zaxxer.hikari" level="INFO"/>
+
+        <!-- 根Logger -->
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="AllLog"/>
+            <AppenderRef ref="ErrorLog"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
