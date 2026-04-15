@@ -133,7 +133,7 @@ onMounted(() => {
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: #667eea;
+  color: #4db6ac;
   margin-right: 40px;
   cursor: pointer;
 }

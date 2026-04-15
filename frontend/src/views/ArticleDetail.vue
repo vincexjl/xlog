@@ -90,13 +90,30 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import MarkdownIt from 'markdown-it'
-import 'highlight.js/styles/github.css'
+import hljs from 'highlight.js'
+import 'highlight.js/styles/atom-one-dark.css'
 import { getArticleDetail, likeArticle, unlikeArticle } from '@/api/article'
 import { getArticleComments, addComment } from '@/api/comment'
 
 const route = useRoute()
 const router = useRouter()
-const md = new MarkdownIt({ highlight: true })
+const md = new MarkdownIt({
+  highlight: function (str, lang) {
+    if (lang && hljs.getLanguage(lang)) {
+      try {
+        const highlighted = hljs.highlight(str, { language: lang }).value
+        return `<div class="code-block-wrapper" data-language="${lang}">` +
+               `<pre class="hljs"><code>${highlighted}</code></pre></div>`
+      } catch (__) {}
+    }
+    const escaped = md.utils.escapeHtml(str)
+    return `<div class="code-block-wrapper" data-language="text">` +
+           `<pre class="hljs"><code>${escaped}</code></pre></div>`
+  },
+  html: true,
+  linkify: true,
+  typographer: true
+})
 
 const article = ref(null)
 const comments = ref([])
@@ -119,8 +136,10 @@ const loadArticle = async () => {
   try {
     const res = await getArticleDetail(route.params.id)
     article.value = res.data
+    console.log('文章详情:', article.value)
   } catch (error) {
-    console.error(error)
+    console.error('加载文章失败:', error)
+    ElMessage.error('文章不存在或已被删除')
   }
 }
 
@@ -157,13 +176,11 @@ const submitComment = async () => {
 
 // 回复评论
 const replyToComment = (comment) => {
-  // TODO: 实现回复功能
   ElMessage.info('回复功能开发中')
 }
 
 // 点赞评论
 const likeComment = (commentId) => {
-  // TODO: 实现点赞功能
   ElMessage.info('点赞功能开发中')
 }
 
@@ -213,7 +230,7 @@ onMounted(() => {
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: #667eea;
+  color: #4db6ac;
   margin-right: 40px;
   cursor: pointer;
 }
@@ -252,27 +269,157 @@ onMounted(() => {
 .content {
   line-height: 1.8;
   color: #333;
+  font-size: 16px;
 }
 
 .content :deep(h1), .content :deep(h2), .content :deep(h3) {
-  margin: 20px 0 10px 0;
+  margin: 25px 0 15px 0;
+  font-weight: 600;
+}
+
+.content :deep(h1) {
+  font-size: 28px;
+  border-bottom: 2px solid #4db6ac;
+  padding-bottom: 10px;
+}
+
+.content :deep(h2) {
+  font-size: 24px;
+  border-left: 4px solid #4db6ac;
+  padding-left: 12px;
+}
+
+.content :deep(h3) {
+  font-size: 20px;
 }
 
 .content :deep(p) {
-  margin: 10px 0;
+  margin: 15px 0;
+  text-align: justify;
 }
 
-.content :deep(code) {
-  background: #f5f5f5;
-  padding: 2px 6px;
-  border-radius: 3px;
+/* 代码块外层容器 */
+.content :deep(.code-block-wrapper) {
+  position: relative;
+  margin: 20px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1e1e1e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.content :deep(pre) {
-  background: #f5f5f5;
-  padding: 15px;
-  border-radius: 5px;
+/* 语言标识 */
+.content :deep(.code-block-wrapper::before) {
+  content: attr(data-language);
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #888;
+  font-size: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  border-radius: 0 8px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 代码滚动区 */
+.content :deep(.code-block-wrapper .hljs) {
+  margin: 0;
+  padding: 40px 20px 20px 20px;
   overflow-x: auto;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d4d4d4;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* 行内代码样式 */
+.content :deep(.code-block-wrapper code) {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.content :deep(p code),
+.content :deep(li code) {
+  padding: 2px 8px;
+  margin: 0 4px;
+  background: #f0f0f0;
+  color: #e96900;
+  border-radius: 4px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9em;
+}
+
+/* 引用块样式 */
+.content :deep(blockquote) {
+  margin: 20px 0;
+  padding: 15px 20px;
+  border-left: 4px solid #4db6ac;
+  background: #f9f9f9;
+  border-radius: 0 8px 8px 0;
+  color: #666;
+}
+
+/* 表格样式 */
+.content :deep(table) {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.content :deep(table th) {
+  background: #4db6ac;
+  color: #fff;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.content :deep(table td) {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.content :deep(table tr:nth-child(even)) {
+  background: #f9f9f9;
+}
+
+.content :deep(table tr:hover) {
+  background: #f0f7f6;
+}
+
+/* 图片样式 */
+.content :deep(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 链接样式 */
+.content :deep(a) {
+  color: #4db6ac;
+  text-decoration: none;
+  border-bottom: 1px dashed #4db6ac;
+  transition: all 0.3s;
+}
+
+.content :deep(a:hover) {
+  color: #26a69a;
+  border-bottom-style: solid;
 }
 
 .actions {
@@ -351,7 +498,7 @@ onMounted(() => {
 }
 
 .reply-user {
-  color: #667eea;
+  color: #4db6ac;
   font-weight: 500;
 }
 

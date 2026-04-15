@@ -86,7 +86,7 @@ const handleRegister = async () => {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   position: relative;
   overflow: hidden;
 }
@@ -138,7 +138,7 @@ const handleRegister = async () => {
   color: #2c3e50;
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -151,15 +151,15 @@ const handleRegister = async () => {
 }
 
 :deep(.el-input__wrapper:hover) {
-  box-shadow: 0 0 0 1px #667eea inset;
+  box-shadow: 0 0 0 1px #4db6ac inset;
 }
 
 :deep(.el-input__wrapper.is-focus) {
-  box-shadow: 0 0 0 1px #667eea inset;
+  box-shadow: 0 0 0 1px #4db6ac inset;
 }
 
 :deep(.el-button--primary) {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   border: none;
   border-radius: 8px;
   padding: 14px;
@@ -170,7 +170,7 @@ const handleRegister = async () => {
 
 :deep(.el-button--primary:hover) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 20px rgba(77, 182, 172, 0.4);
 }
 
 .links {
@@ -179,14 +179,14 @@ const handleRegister = async () => {
 }
 
 .links a {
-  color: #667eea;
+  color: #4db6ac;
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s;
 }
 
 .links a:hover {
-  color: #764ba2;
+  color: #26a69a;
   text-decoration: none;
 }
 

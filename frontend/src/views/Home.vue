@@ -8,7 +8,7 @@
         </div>
         
         <nav class="main-nav">
-          <a href="/" class="nav-item active">首页</a>
+          <router-link to="/" class="nav-item active">首页</router-link>
           <div class="nav-item dropdown">
             <span>分类 <i class="arrow">▼</i></span>
             <div class="dropdown-menu">
@@ -22,8 +22,8 @@
               </router-link>
             </div>
           </div>
-          <a href="/hot" class="nav-item">热门</a>
-          <a href="/about" class="nav-item">关于</a>
+          <router-link to="/hot" class="nav-item">热门</router-link>
+          <router-link to="/about" class="nav-item">关于</router-link>
         </nav>
 
         <div class="header-right">
@@ -442,7 +442,7 @@ onBeforeUnmount(() => {
 .logo h1 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -467,8 +467,8 @@ onBeforeUnmount(() => {
 
 .nav-item:hover,
 .nav-item.active {
-  color: #667eea;
-  background: rgba(102, 126, 234, 0.08);
+  color: #4db6ac;
+  background: rgba(77, 182, 172, 0.08);
 }
 
 .arrow {
@@ -510,7 +510,7 @@ onBeforeUnmount(() => {
 
 .dropdown-item:hover {
   background: #f5f5f5;
-  color: #667eea;
+  color: #4db6ac;
 }
 
 /* 右侧区域 */
@@ -550,7 +550,7 @@ onBeforeUnmount(() => {
 }
 
 .search-box button:hover {
-  color: #667eea;
+  color: #4db6ac;
 }
 
 /* 按钮样式 */
@@ -568,35 +568,35 @@ onBeforeUnmount(() => {
 }
 
 .btn-login {
-  color: #667eea;
-  border: 1px solid #667eea;
+  color: #4db6ac;
+  border: 1px solid #4db6ac;
 }
 
 .btn-login:hover {
-  background: #667eea;
+  background: #4db6ac;
   color: #fff;
 }
 
 .btn-register {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   color: #fff;
   border: none;
 }
 
 .btn-register:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(77, 182, 172, 0.4);
 }
 
 .btn-write {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   color: #fff;
   border: none;
 }
 
 .btn-write:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(77, 182, 172, 0.4);
 }
 
 /* 用户菜单 */
@@ -661,11 +661,11 @@ onBeforeUnmount(() => {
 
 .user-dropdown .dropdown-item:hover {
   background: #f5f5f5;
-  color: #667eea;
+  color: #4db6ac;
 }
 
 .user-dropdown .admin-link {
-  color: #667eea;
+  color: #4db6ac;
   font-weight: 500;
 }
 
@@ -746,7 +746,7 @@ onBeforeUnmount(() => {
 }
 
 .article-card:hover .article-title {
-  color: #667eea;
+  color: #4db6ac;
 }
 
 .article-body {
@@ -829,15 +829,15 @@ onBeforeUnmount(() => {
 :deep(.el-pagination .btn-prev:hover),
 :deep(.el-pagination .btn-next:hover),
 :deep(.el-pagination .el-pager li:hover) {
-  color: #667eea;
-  border-color: #667eea;
-  background-color: rgba(102, 126, 234, 0.05);
+  color: #4db6ac;
+  border-color: #4db6ac;
+  background-color: rgba(77, 182, 172, 0.05);
 }
 
 :deep(.el-pagination .el-pager li.is-active) {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   color: #fff;
-  border-color: #667eea;
+  border-color: #4db6ac;
   font-weight: 600;
 }
 
@@ -883,7 +883,7 @@ onBeforeUnmount(() => {
   color: #333;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #667eea;
+  border-bottom: 2px solid #4db6ac;
 }
 
 /* 热门文章 */
@@ -921,7 +921,7 @@ onBeforeUnmount(() => {
 }
 
 .hot-rank.top3 {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   color: #fff;
 }
 
@@ -935,7 +935,7 @@ onBeforeUnmount(() => {
 }
 
 .hot-item:hover .hot-title {
-  color: #667eea;
+  color: #4db6ac;
 }
 
 /* 标签云 */
@@ -956,7 +956,7 @@ onBeforeUnmount(() => {
 }
 
 .cloud-tag:hover {
-  background: #667eea;
+  background: #4db6ac;
   color: #fff;
 }
 
@@ -968,7 +968,7 @@ onBeforeUnmount(() => {
 }
 
 .site-info strong {
-  color: #667eea;
+  color: #4db6ac;
 }
 
 /* 空组件 */

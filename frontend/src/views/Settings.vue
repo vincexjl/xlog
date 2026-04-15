@@ -187,7 +187,7 @@ onMounted(() => {
 .logo h1 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -206,8 +206,8 @@ onMounted(() => {
 }
 
 .btn-back:hover {
-  color: #667eea;
-  background: rgba(102, 126, 234, 0.08);
+  color: #4db6ac;
+  background: rgba(77, 182, 172, 0.08);
 }
 
 .main-container {
